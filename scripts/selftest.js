@@ -8,6 +8,7 @@ const { build } = require('./mkrpf');
 const rpf = require('../src/rpf');
 const meta = require('../src/meta');
 const { convert, suggestName } = require('../src/convert');
+const { searchMods } = require('../src/gta5-mods');
 
 let pass = 0;
 function ok(name, fn) {
@@ -212,6 +213,35 @@ async function main() {
     });
     fs.rmSync(out, { recursive: true, force: true });
   }
+
+  console.log('\n[5] GTA5-Mods search');
+  await okAsync('brand redirects keep the vehicle category, page and thumbnail', async () => {
+    const fetch = global.fetch;
+    const paths = [];
+    const image = 'https://img.gta5-mods.com/q75-w500-h333-cfill/images/bmw-m4/car.jpg';
+    global.fetch = async (url) => {
+      paths.push(new URL(url).pathname);
+      if (paths.length === 1) {
+        return new Response(null, { status: 302, headers: { Location: '/all/tags/bmw/most-downloaded' } });
+      }
+      return new Response(`
+        <a href="/vehicles/bmw-m4" title="BMW M4 &amp; M4 CS" class="preview empty">
+          <img alt="BMW M4" src="${image}" />
+        </a>
+        <a href="/vehicles/bmw-m4" title="BMW M4 &amp; M4 CS">BMW M4</a>
+        <ul class="pagination" data-page="2" data-total="35"></ul>
+      `);
+    };
+    try {
+      assert.deepStrictEqual(await searchMods('bmw', 2), {
+        entries: [{ slug: 'bmw-m4', title: 'BMW M4 & M4 CS', image }],
+        pages: 35,
+      });
+      assert.deepStrictEqual(paths, ['/search/vehicles/bmw/2', '/vehicles/tags/bmw/most-downloaded/2']);
+    } finally {
+      global.fetch = fetch;
+    }
+  });
 
   console.log(`\n${pass} passed`);
 }

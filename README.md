@@ -79,7 +79,7 @@ in the conversion log.
 
 在主界面的 **GTA5-Mods** 搜索框输入车型（例如 `BMW M4`），然后在 Forge 的搜索结果中点击「下载」。保存的 `.7z`、`.zip`、`.rar` 和 `.rpf` 文件会自动加入转换队列。
 
-Search for a make or model in the **GTA5-Mods** box on the home screen, then click **Download** beside a result in Forge. Forge opens a save dialog and adds saved `.7z`, `.zip`, `.rar`, and `.rpf` files to the conversion queue.
+Search for a make or model in the **GTA5-Mods** box on the home screen, then click **Download** under a vehicle preview. Forge opens a save dialog and adds saved `.7z`, `.zip`, `.rar`, and `.rpf` files to the conversion queue.
 
 1. 拖入 `.7z` / `.zip` / `.rar` / `dlc.rpf`，或直接拖文件夹。
 2. 队列里可改资源名，留空则按车包名自动生成。

@@ -9,12 +9,13 @@ const SITE = 'https://www.gta5-mods.com';
 const FILES = 'https://files.gta5-mods.com';
 const PACK = /\.(7z|zip|rar|rpf)$/i;
 
-async function get(url, { referer, timeout = 15000 } = {}) {
+async function get(url, { referer, timeout = 15000, redirect = 'error' } = {}) {
   const response = await fetch(url, {
-    redirect: 'error',
+    redirect,
     headers: referer ? { Referer: referer } : undefined,
     signal: AbortSignal.timeout(timeout),
   });
+  if (redirect === 'manual' && response.status >= 300 && response.status < 400) return response;
   if (!response.ok) {
     await response.body?.cancel();
     throw new Error(`GTA5-Mods returned HTTP ${response.status}`);
@@ -37,14 +38,28 @@ async function searchMods(query, page) {
     throw new Error('Invalid vehicle search');
   }
   // The site expects a search term in a path segment. Keep dot-only input in that segment.
-  const term = encodeURIComponent(query.toWellFormed()).replace(/%20/g, '+');
+  const term = encodeURIComponent(Buffer.from(query).toString()).replace(/%20/g, '+');
   const searchPath = term === '.' || term === '..' ? '+' + term : term;
-  const response = await get(`${SITE}/search/vehicles/${searchPath}${page === 1 ? '' : '/' + page}`);
+  const suffix = page === 1 ? '' : '/' + page;
+  let response = await get(`${SITE}/search/vehicles/${searchPath}${suffix}`, { redirect: 'manual' });
+  if (response.status >= 300 && response.status < 400) {
+    const location = response.headers.get('location');
+    await response.body?.cancel();
+    const target = location && new URL(location, SITE);
+    const tag = target?.pathname.match(/^\/all\/tags\/([a-z0-9-]+)\/most-downloaded\/?$/i)?.[1];
+    if (target?.origin !== SITE || !tag) throw new Error('Unrecognized GTA5-Mods search redirect');
+    // The global tag redirect drops the category and page number.
+    response = await get(`${SITE}/vehicles/tags/${tag}/most-downloaded${suffix}`);
+  }
   const html = await response.text();
   const results = new Map();
   // shortcut: GTA5-Mods has public HTML result cards, update these selectors if the card markup changes.
-  for (const [, slug, title] of html.matchAll(/<a\b[^>]*\bhref="\/vehicles\/([a-z0-9-]+)"[^>]*\btitle="([^"]*)"[^>]*>/gi)) {
-    if (title && !results.has(slug)) results.set(slug, { slug, title: decodeTitle(title) });
+  for (const [, slug, title, preview] of html.matchAll(/<a\b[^>]*\bhref="\/vehicles\/([a-z0-9-]+)"[^>]*\btitle="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    if (!title) continue;
+    const image = preview.match(/<img\b[^>]*\bsrc="(https:\/\/img\.gta5-mods\.com\/[^"]+)"/i)?.[1];
+    if (image || !results.has(slug)) {
+      results.set(slug, { slug, title: decodeTitle(title), image: image && decodeTitle(image) });
+    }
   }
   if (!results.size && !html.includes('There were no results for your search')) {
     throw new Error('Unrecognized GTA5-Mods search page');

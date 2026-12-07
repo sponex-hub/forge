@@ -1,7 +1,7 @@
 {
   "name": "forge",
   "productName": "Forge",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Convert GTA V add-on vehicle packs (dlc.rpf / 7z / zip) into ready-to-stream FiveM resources.",
   "main": "main.js",
   "scripts": {

@@ -414,6 +414,26 @@ function renderMods() {
   const scroll = list.scrollTop;
   list.replaceChildren(...entries.map((entry) => {
     const row = document.createElement('li');
+    const preview = document.createElement('div');
+    preview.className = 'mod-preview';
+    const fallback = document.createElement('span');
+    fallback.textContent = T('mods.noImage');
+    fallback.hidden = Boolean(entry.image);
+    preview.append(fallback);
+    if (entry.image) {
+      const image = document.createElement('img');
+      image.alt = '';
+      image.loading = 'lazy';
+      image.referrerPolicy = 'no-referrer';
+      image.onerror = () => {
+        image.hidden = true;
+        fallback.hidden = false;
+      };
+      image.src = entry.image;
+      preview.append(image);
+    }
+    const details = document.createElement('div');
+    details.className = 'mod-details';
     const title = document.createElement('span');
     title.textContent = entry.title;
     const button = document.createElement('button');
@@ -422,7 +442,8 @@ function renderMods() {
     button.setAttribute('aria-label', `${button.textContent} · ${entry.title}`);
     button.disabled = busy;
     button.onclick = () => downloadVehicleMod(entry);
-    row.append(title, button);
+    details.append(title, button);
+    row.append(preview, details);
     return row;
   }));
   list.scrollTop = scroll;
@@ -440,6 +461,7 @@ async function searchVehicleMods(query, page = 1) {
   } finally {
     S.mods.busy = false;
     renderMods();
+    $('#mod-search').scrollIntoView({ block: 'start' });
   }
 }
 
