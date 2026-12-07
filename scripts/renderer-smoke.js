@@ -67,6 +67,7 @@
     if (q('#drop-title').textContent.trim() !== 'Drop a vehicle pack') problems.push('英文拖拽区未生效');
     if (q('#mod-search button').textContent.trim() !== 'Search vehicles') problems.push('Vehicle search label missing');
     if (!q('#mod-query').placeholder.includes('BMW M4')) problems.push('Vehicle search placeholder missing');
+    if (!q('#mod-results')?.hidden || !q('#mod-list')) problems.push('Vehicle results panel missing or visible before search');
     if (document.documentElement.lang !== 'en') problems.push('html lang 未切换');
     dbg.applyLang('zh');
     await wait(90);

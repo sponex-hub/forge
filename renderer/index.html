@@ -50,6 +50,15 @@
       <input id="mod-query" type="search" maxlength="100" required data-i18n-ph="mods.placeholder" />
       <button class="ghost" data-i18n="mods.search"></button>
     </form>
+    <section class="mod-results" id="mod-results" aria-label="GTA5-Mods" hidden>
+      <p class="mod-status muted" id="mod-status" role="status"></p>
+      <ul class="mod-list" id="mod-list" tabindex="0" aria-label="GTA5-Mods"></ul>
+      <nav class="mod-pages" id="mod-pages" aria-label="GTA5-Mods" hidden>
+        <button class="ghost" id="mod-prev" data-i18n="mods.prev"></button>
+        <span class="muted" id="mod-page"></span>
+        <button class="ghost" id="mod-next" data-i18n="mods.next"></button>
+      </nav>
+    </section>
 
     <div class="queue" id="queue" hidden>
       <div class="section-head">

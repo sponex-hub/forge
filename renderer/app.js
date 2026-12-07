@@ -13,6 +13,7 @@ const S = {
   results: [],
   lastSummary: null,
   info: { version: '', repo: '' },
+  mods: { query: '', entries: [], page: 1, pages: 1, busy: false, status: [] },
 };
 
 let T = window.ForgeI18n.make('zh');
@@ -69,6 +70,7 @@ function applyLang(lang, persist = true) {
   window.ForgeI18n.apply(document, T);
   for (const b of $$('#cfg-lang button')) b.classList.toggle('is-on', b.dataset.lang === S.lang);
   if (S.jobs.length) renderQueue();
+  renderMods();
   if (S.lastSummary) showResult(S.lastSummary);
   if (!$('#onboard').hidden) renderOb();
   updateRunButton();
@@ -398,26 +400,82 @@ async function pickOutput() {
   }
 }
 
+/* ---------------- vehicle search ---------------- */
+function renderMods() {
+  const { query, entries, page, pages, busy, status } = S.mods;
+  const list = $('#mod-list');
+  $('#mod-results').hidden = !query;
+  $('#mod-status').textContent = status.length ? T(...status) : '';
+  $('#mod-search button').disabled = busy;
+  $('#mod-pages').hidden = pages <= 1;
+  $('#mod-page').textContent = `${page} / ${pages}`;
+  $('#mod-prev').disabled = busy || page <= 1;
+  $('#mod-next').disabled = busy || page >= pages;
+  const scroll = list.scrollTop;
+  list.replaceChildren(...entries.map((entry) => {
+    const row = document.createElement('li');
+    const title = document.createElement('span');
+    title.textContent = entry.title;
+    const button = document.createElement('button');
+    button.className = 'ghost';
+    button.textContent = T('mods.download');
+    button.setAttribute('aria-label', `${button.textContent} · ${entry.title}`);
+    button.disabled = busy;
+    button.onclick = () => downloadVehicleMod(entry);
+    row.append(title, button);
+    return row;
+  }));
+  list.scrollTop = scroll;
+}
+
+async function searchVehicleMods(query, page = 1) {
+  if (!query || S.mods.busy) return;
+  Object.assign(S.mods, { query, page, pages: 1, entries: [], busy: true, status: ['mods.searching'] });
+  renderMods();
+  try {
+    const { entries, pages } = await window.api.searchMods(query, page);
+    Object.assign(S.mods, { entries, pages, status: entries.length ? [] : ['mods.empty'] });
+  } catch {
+    S.mods.status = ['mods.searchError'];
+  } finally {
+    S.mods.busy = false;
+    renderMods();
+  }
+}
+
+async function downloadVehicleMod(entry) {
+  const mods = S.mods;
+  if (mods.busy) return;
+  mods.busy = true;
+  mods.status = ['mods.downloading', { title: entry.title }];
+  renderMods();
+  try {
+    const { file, isPack, unavailable } = await window.api.downloadMod(entry.slug);
+    mods.status = unavailable ? ['mods.unavailable'] : [];
+    if (file) {
+      mods.status = ['mods.saved', { file: baseName(file) }];
+      if (isPack) addPaths([file]);
+    }
+  } catch {
+    mods.status = ['mods.downloadError'];
+  } finally {
+    mods.busy = false;
+    renderMods();
+  }
+}
+
 /* ---------------- wiring ---------------- */
 function wire() {
   $('#btn-min').onclick = () => window.api.winMin();
   $('#btn-max').onclick = () => window.api.winMax();
   $('#btn-close').onclick = () => window.api.winClose();
 
-  $('#mod-search').onsubmit = async (e) => {
+  $('#mod-search').onsubmit = (e) => {
     e.preventDefault();
-    const query = $('#mod-query').value.trim();
-    if (!query) return;
-    try {
-      await window.api.searchMods(query);
-    } catch {
-      toast(T('mods.searchError'));
-    }
+    searchVehicleMods($('#mod-query').value.trim());
   };
-  window.api.onModDownload(({ file, failed }) => {
-    if (failed) toast(T('mods.downloadError'));
-    if (file) addPaths([file]);
-  });
+  $('#mod-prev').onclick = () => searchVehicleMods(S.mods.query, S.mods.page - 1);
+  $('#mod-next').onclick = () => searchVehicleMods(S.mods.query, S.mods.page + 1);
 
   const drop = $('#drop');
   const title = $('#drop-title');
