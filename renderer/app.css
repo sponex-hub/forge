@@ -174,6 +174,25 @@ main {
   color: var(--fg);
 }
 
+/* ---------- mod search ---------- */
+.mod-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.mod-search label { font-size: 13px; white-space: nowrap; }
+.mod-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+}
+
 /* ---------- drop ---------- */
 .drop {
   margin-top: 34px;

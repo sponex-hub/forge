@@ -21,6 +21,7 @@
 
     /* ---- onboarding ---- */
     dbg.setView('home');
+    dbg.applyLang('zh', false);
     dbg.onboarding.start();
     await wait(120);
     if (q('#onboard').hidden) problems.push('引导未打开');
@@ -64,6 +65,8 @@
     await wait(90);
     if (q('#btn-run span').textContent.trim() !== 'Convert') problems.push('英文界面未生效：' + q('#btn-run span').textContent);
     if (q('#drop-title').textContent.trim() !== 'Drop a vehicle pack') problems.push('英文拖拽区未生效');
+    if (q('#mod-search button').textContent.trim() !== 'Search vehicles') problems.push('Vehicle search label missing');
+    if (!q('#mod-query').placeholder.includes('BMW M4')) problems.push('Vehicle search placeholder missing');
     if (document.documentElement.lang !== 'en') problems.push('html lang 未切换');
     dbg.applyLang('zh');
     await wait(90);

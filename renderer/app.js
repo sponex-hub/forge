@@ -404,6 +404,21 @@ function wire() {
   $('#btn-max').onclick = () => window.api.winMax();
   $('#btn-close').onclick = () => window.api.winClose();
 
+  $('#mod-search').onsubmit = async (e) => {
+    e.preventDefault();
+    const query = $('#mod-query').value.trim();
+    if (!query) return;
+    try {
+      await window.api.searchMods(query);
+    } catch {
+      toast(T('mods.searchError'));
+    }
+  };
+  window.api.onModDownload(({ file, failed }) => {
+    if (failed) toast(T('mods.downloadError'));
+    if (file) addPaths([file]);
+  });
+
   const drop = $('#drop');
   const title = $('#drop-title');
   const sub = $('#drop-sub');

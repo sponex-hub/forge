@@ -64,7 +64,7 @@ in the conversion log.
 - **避坑**：原版 `vehiclelayouts.meta` 完整副本（>200 条布局）跳过，不覆盖基础布局；空壳 `*_mods.rpf` 直接忽略。
 - **可选开关**：把 `0_default_modkit` 接回车包自带套件；同时输出 zip。
 - **中英双语**：界面、转换日志、生成的 README 跟随语言设置。
-- **纯本地**：不联网、不上传，解析全在本机。
+- **本地转换**：解析全在本机。通过 GTA5-Mods 搜索和下载车包需要联网。
 
 ## 下载
 
@@ -76,6 +76,10 @@ in the conversion log.
 去 [Releases](../../releases) 下载。安装版默认装到 `%LOCALAPPDATA%\Programs\Forge`，在向导里可以改成 `D:\Tools\Forge` 之类。
 
 ## 使用
+
+在主界面的 **GTA5-Mods** 搜索框输入车型（例如 `BMW M4`），打开搜索结果并使用模组页面上的 **Download** 下载。保存的 `.7z`、`.zip`、`.rar` 和 `.rpf` 文件会自动加入转换队列。
+
+To find a vehicle pack, search for a make or model in the **GTA5-Mods** box on the home screen. Open a result and use the site's **Download** buttons. Forge opens a save dialog and adds saved `.7z`, `.zip`, `.rar`, and `.rpf` files to the conversion queue.
 
 1. 拖入 `.7z` / `.zip` / `.rar` / `dlc.rpf`，或直接拖文件夹。
 2. 队列里可改资源名，留空则按车包名自动生成。

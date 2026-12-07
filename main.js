@@ -3,6 +3,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell, clipboard } = require('elect
 const path = require('path');
 const fs = require('fs');
 const { convert } = require('./src/convert');
+const { searchMods } = require('./src/gta5-mods');
 
 const IS_SMOKE = process.argv.includes('--smoke');
 const SHOT_ARG = process.argv.find((a) => a.startsWith('--shot='));
@@ -122,6 +123,11 @@ ipcMain.handle('app:info', () => {
 
 ipcMain.handle('config:get', () => readConfig());
 ipcMain.handle('config:set', (_e, patch) => saveConfig(patch));
+
+ipcMain.handle('mods:search', (event, query) => {
+  if (!win || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame) return;
+  return searchMods(win, query);
+});
 
 ipcMain.handle('dialog:pickFiles', async () => {
   const res = await dialog.showOpenDialog(win, {
