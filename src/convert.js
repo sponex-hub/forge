@@ -161,7 +161,7 @@ function fmtSize(n) {
  * @param {(e:object)=>void} emit
  */
 async function convert(job, opts, emit = () => {}) {
-  const lang = opts.lang === 'en' ? 'en' : 'zh';
+  const lang = msg.LANGS.includes(opts.lang) ? opts.lang : 'zh';
   const t = (k, v) => msg.t(lang, k, v);
 
   const warnings = [];

@@ -208,9 +208,10 @@ main {
   align-items: start;
   gap: 12px;
   max-height: min(55vh, 420px);
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   margin: 0;
-  padding: 12px 0;
+  padding: 12px 6px 12px 0;
   list-style: none;
 }
 .mod-list li {
@@ -728,12 +729,14 @@ button { font-family: inherit; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- scrollbars ---------- */
-.view::-webkit-scrollbar, .sheet::-webkit-scrollbar { width: 8px; }
-.view::-webkit-scrollbar-thumb, .sheet::-webkit-scrollbar-thumb {
-  background: var(--line-2);
+:is(.view, .sheet, .mod-list)::-webkit-scrollbar { width: 8px; }
+:is(.view, .sheet, .mod-list)::-webkit-scrollbar-thumb {
+  background: var(--faint);
+  background-clip: padding-box;
   border-radius: 99px;
-  border: 2px solid var(--bg);
+  border: 2px solid transparent;
 }
+:is(.view, .sheet, .mod-list)::-webkit-scrollbar-thumb:hover { background-color: var(--dim); }
 
 /* ---------- reduced motion ---------- */
 html[data-motion="off"] *,

@@ -3,6 +3,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell, clipboard } = require('elect
 const path = require('path');
 const fs = require('fs');
 const { convert } = require('./src/convert');
+const messages = require('./src/messages');
 const { searchMods, downloadMod } = require('./src/gta5-mods');
 
 const IS_SMOKE = process.argv.includes('--smoke');
@@ -137,12 +138,13 @@ ipcMain.handle('mods:download', (event, slug) => {
 });
 
 ipcMain.handle('dialog:pickFiles', async () => {
+  const t = messages.make(readConfig().lang);
   const res = await dialog.showOpenDialog(win, {
-    title: '选择车包',
+    title: t('dialog.pickFiles'),
     properties: ['openFile', 'multiSelections'],
     filters: [
-      { name: '车包', extensions: ['7z', 'zip', 'rar', 'rpf'] },
-      { name: '全部文件', extensions: ['*'] },
+      { name: t('dialog.packs'), extensions: ['7z', 'zip', 'rar', 'rpf'] },
+      { name: t('dialog.all'), extensions: ['*'] },
     ],
   });
   return res.canceled ? [] : res.filePaths;
@@ -150,7 +152,7 @@ ipcMain.handle('dialog:pickFiles', async () => {
 
 ipcMain.handle('dialog:pickFolder', async () => {
   const res = await dialog.showOpenDialog(win, {
-    title: '选择包含 dlc.rpf 的文件夹',
+    title: messages.t(readConfig().lang, 'dialog.pickFolder'),
     properties: ['openDirectory'],
   });
   return res.canceled ? [] : res.filePaths;
@@ -158,7 +160,7 @@ ipcMain.handle('dialog:pickFolder', async () => {
 
 ipcMain.handle('dialog:pickOutput', async () => {
   const res = await dialog.showOpenDialog(win, {
-    title: '选择输出目录',
+    title: messages.t(readConfig().lang, 'dialog.pickOutput'),
     properties: ['openDirectory', 'createDirectory'],
   });
   return res.canceled ? null : res.filePaths[0];

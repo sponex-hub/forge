@@ -7,7 +7,7 @@
 **把 GTA V 车包，变成 FiveM 资源。**
 *Turn GTA V vehicle packs into ready-to-stream FiveM resources.*
 
-[![release](https://img.shields.io/badge/release-v1.1.0-000000?style=flat-square)](../../releases)
+[![release](https://img.shields.io/badge/release-v1.1.2-000000?style=flat-square)](https://github.com/sponex-hub/forge/releases/latest)
 [![license](https://img.shields.io/badge/license-MIT-000000?style=flat-square)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-Windows%20x64-000000?style=flat-square)](#)
 
@@ -17,11 +17,11 @@
 
 </div>
 
-![Forge 1.1.1 在 GTA5-Mods 中搜索 BMW · BMW search results in Forge with vehicle previews and Download buttons](docs/screenshot-search-1.1.1-en.png)
+![Forge 1.1.2 在 GTA5-Mods 中搜索 BMW · BMW search results in Forge with vehicle previews and Download buttons](docs/screenshot-search-1.1.2-en.png)
 
-| 旧版 · Forge 1.1.0 | 新版 · Forge 1.1.1 |
+| 旧版 · Forge 1.1.0 | 新版 · Forge 1.1.2 |
 | :---: | :---: |
-| ![本地车包队列 · Local vehicle pack queue](docs/screenshot-home-en.png) | ![新增车型搜索框 · Home screen with GTA5-Mods search](docs/screenshot-home-1.1.1-en.png) |
+| ![本地车包队列 · Local vehicle pack queue](docs/screenshot-home-en.png) | ![新增车型搜索框 · Home screen with GTA5-Mods search](docs/screenshot-home-1.1.2-en.png) |
 
 ## 为什么写这个
 
@@ -71,17 +71,12 @@ in the conversion log.
 - **冲突自愈**：多个包抢同一个套件 id 时自动让号，并同步改 `carvariations` 的引用。
 - **避坑**：原版 `vehiclelayouts.meta` 完整副本（>200 条布局）跳过，不覆盖基础布局；空壳 `*_mods.rpf` 直接忽略。
 - **可选开关**：把 `0_default_modkit` 接回车包自带套件；同时输出 zip。
-- **中英双语**：界面、转换日志、生成的 README 跟随语言设置。
+- **三种语言**：界面、转换日志和生成的 README 支持简体中文、英语和罗马尼亚语。
 - **本地转换**：解析全在本机。通过 GTA5-Mods 搜索和下载车包需要联网。
 
 ## 下载
 
-| 版本 | 文件 | 说明 |
-| --- | --- | --- |
-| 安装版 | `Forge-Setup-1.1.0.exe` | 78 MB。向导可选安装盘符与目录，建桌面 / 开始菜单快捷方式 |
-| 免安装版 | `Forge-Portable-1.1.0.exe` | 72 MB。单文件，双击即用，不写注册表 |
-
-去 [Releases](../../releases) 下载。安装版默认装到 `%LOCALAPPDATA%\Programs\Forge`，在向导里可以改成 `D:\Tools\Forge` 之类。
+[下载 Forge 1.1.2 免安装版（Windows x64）](https://github.com/sponex-hub/forge/releases/download/1.1.2/Forge-GTA5-Mods-Portable-1.1.2.exe)，双击即可运行。
 
 ## 使用
 
@@ -181,10 +176,11 @@ MIT © 2026 oulu
 - Finds metas anywhere (`data/`, `common/data/`, `common/data/levels/gta5/`).
 - Renumbers colliding mod-kit ids and keeps `carvariations` in sync.
 - Skips stock `vehiclelayouts.meta` copies so base layouts stay intact.
-- Chinese + English UI, logs and generated README. Everything local.
+- Choose Chinese, English or Romanian in **Settings → Language**. The interface, conversion log and generated README use the selected language. Conversion runs locally.
 
-**Install:** `Forge-Setup-1.1.0.exe` (78 MB, wizard lets you pick the drive and folder,
-creates shortcuts) or `Forge-Portable-1.1.0.exe` (72 MB, single file, no install).
+Pentru interfața în română, alege **Settings → Language → Română**. Dacă interfața este în chineză, deschide **设置 → 语言 → Română**.
+
+**Windows x64** · [Download Forge 1.1.2 Portable](https://github.com/sponex-hub/forge/releases/download/1.1.2/Forge-GTA5-Mods-Portable-1.1.2.exe). Run the EXE directly. No installation is required.
 
 **Build:** `npm install && npm run dist`. Tests: `npm run selftest`, `npm run smoke`.
 

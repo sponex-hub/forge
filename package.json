@@ -1,7 +1,7 @@
 {
   "name": "forge",
   "productName": "Forge",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Convert GTA V add-on vehicle packs (dlc.rpf / 7z / zip) into ready-to-stream FiveM resources.",
   "main": "main.js",
   "scripts": {
@@ -22,11 +22,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/oulu/forge"
+    "url": "https://github.com/sponex-hub/forge"
   },
-  "homepage": "https://github.com/oulu/forge",
+  "homepage": "https://github.com/sponex-hub/forge",
   "bugs": {
-    "url": "https://github.com/oulu/forge/issues"
+    "url": "https://github.com/sponex-hub/forge/issues"
   },
   "keywords": [
     "fivem",
@@ -95,7 +95,7 @@
       "artifactName": "Forge-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "Forge-Portable-${version}.${ext}",
+      "artifactName": "Forge-GTA5-Mods-Portable-${version}.${ext}",
       "requestExecutionLevel": "user"
     }
   }

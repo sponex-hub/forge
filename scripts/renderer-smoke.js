@@ -69,6 +69,11 @@
     if (!q('#mod-query').placeholder.includes('BMW M4')) problems.push('Vehicle search placeholder missing');
     if (!q('#mod-results')?.hidden || !q('#mod-list')) problems.push('Vehicle results panel missing or visible before search');
     if (document.documentElement.lang !== 'en') problems.push('html lang 未切换');
+    q('#cfg-lang [data-lang="ro"]').click();
+    if (document.documentElement.lang !== 'ro' || q('#btn-run span').textContent.trim() !== 'Convertește') {
+      problems.push('Romanian language selection failed');
+    }
+    if (q('#mod-search button').textContent.trim() !== 'Caută vehicule') problems.push('Romanian search label missing');
     dbg.applyLang('zh');
     await wait(90);
     if (q('#btn-run span').textContent.trim() !== '开始转换') problems.push('切回中文失败：' + q('#btn-run span').textContent);

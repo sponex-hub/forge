@@ -64,14 +64,16 @@ function setView(view) {
 
 /* ---------------- language ---------------- */
 function applyLang(lang, persist = true) {
-  S.lang = lang === 'en' ? 'en' : 'zh';
+  S.lang = window.ForgeI18n.langs.includes(lang) ? lang : 'zh';
+  S.cfg.lang = S.lang;
   T = window.ForgeI18n.make(S.lang);
-  document.documentElement.lang = S.lang === 'zh' ? 'zh-CN' : 'en';
+  document.documentElement.lang = S.lang === 'zh' ? 'zh-CN' : S.lang;
   window.ForgeI18n.apply(document, T);
+  if (!S.cfg.outDir) $('#out-label').textContent = T('out.label');
   for (const b of $$('#cfg-lang button')) b.classList.toggle('is-on', b.dataset.lang === S.lang);
   if (S.jobs.length) renderQueue();
   renderMods();
-  if (S.lastSummary) showResult(S.lastSummary);
+  if (S.lastSummary && S.view === 'result') showResult(S.lastSummary);
   if (!$('#onboard').hidden) renderOb();
   updateRunButton();
   if (persist) window.api.setConfig({ lang: S.lang });
@@ -228,7 +230,7 @@ function renderQueue() {
       <input class="q-name-input" placeholder="${escapeHtml(T('queue.placeholder'))}" value="${escapeHtml(j.name)}" spellcheck="false" />
       <div class="q-right">
         <span class="q-status">${escapeHtml(statusText(j))}</span>
-        <button class="q-x" title="remove">✕</button>
+        <button class="q-x" title="${T('btn.remove')}">✕</button>
       </div>`;
     row.querySelector('.q-x').addEventListener('click', (e) => {
       e.stopPropagation();

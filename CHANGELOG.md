@@ -3,6 +3,13 @@
 All notable changes to Forge are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.2] — 2026-12-13
+
+- Added Romanian for the interface, file dialogs, conversion messages and generated README. Choose **Settings → Language → Română**.
+- Matched the vehicle search scrollbar to the light and dark themes.
+- Kept the home screen open when switching languages after a conversion.
+- Updated the GitHub button and download links to point to this repository.
+
 ## [1.1.0] — 2026-11-30
 
 ### Added

@@ -47,6 +47,22 @@ function rsc7(version, payload) {
 }
 
 async function main() {
+  ok('UI and engine locales have matching keys and placeholders', () => {
+    const { DICT, langs } = require('../renderer/i18n');
+    const { TABLE, LANGS } = require('../src/messages');
+    assert.deepStrictEqual(langs, LANGS);
+    const tokens = (s) => (s.match(/\{\w+\}/g) || []).sort();
+    for (const [i, lang] of LANGS.entries()) {
+      assert.deepStrictEqual(Object.keys(DICT[lang]).sort(), Object.keys(DICT.en).sort());
+      for (const [key, s] of Object.entries(DICT[lang])) {
+        assert.deepStrictEqual(tokens(s), tokens(DICT.en[key]), lang + ' ' + key);
+      }
+      for (const [key, row] of Object.entries(TABLE)) {
+        assert.ok(row[i], lang + ' ' + key);
+        assert.deepStrictEqual(tokens(row[i]), tokens(row[1]), lang + ' ' + key);
+      }
+    }
+  });
   console.log('\n[1] RPF7 round-trip');
 
   const payloadRaw = Buffer.from('hello rpf', 'utf8');
@@ -151,7 +167,11 @@ async function main() {
   );
 
   const outDir = path.join(tmp, 'out');
-  const sum = await convert({ inputPath: tmp, name: '' }, { outDir, makeZip: false }, () => {});
+  const sum = await convert({ inputPath: tmp, name: '' }, { outDir, makeZip: false, lang: 'ro' }, () => {});
+  ok('Romanian conversion notes and installation instructions', () => {
+    assert.ok(sum.notes.some((n) => n.includes('Am folosit doar Legacy')));
+    assert.ok(fs.readFileSync(path.join(sum.outRoot, 'README.md'), 'utf8').includes('Copiază întregul dosar'));
+  });
 
   await okAsync('only the Legacy unit survives', () => {
     assert.strictEqual(sum.units.length, 1);
