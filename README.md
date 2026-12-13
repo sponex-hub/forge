@@ -11,6 +11,10 @@
 [![license](https://img.shields.io/badge/license-MIT-000000?style=flat-square)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-Windows%20x64-000000?style=flat-square)](#)
 
+**[▶ FiveM 车辆安装教程 · FiveM vehicle tutorial](Forge-ElevenLabs.mp4)** (1:49)
+
+[下载视频 · Download MP4](https://raw.githubusercontent.com/sponex-hub/forge/main/Forge-ElevenLabs.mp4) · [英文字幕 · English subtitles](Forge-English.srt)
+
 </div>
 
 ![Forge 主界面](docs/screenshot-home-zh.png)

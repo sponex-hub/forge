@@ -1,0 +1,142 @@
+1
+00:00:00,000 --> 00:00:05,140
+Let's turn a GTA V vehicle pack into a
+resource for your FiveM server.
+
+2
+00:00:05,200 --> 00:00:08,740
+I'm using a sample pack called CometX.
+
+3
+00:00:08,800 --> 00:00:11,799
+First, open Settings in the top right.
+
+4
+00:00:11,860 --> 00:00:13,639
+Choose English if you need to,
+
+5
+00:00:13,700 --> 00:00:17,640
+then click Change to pick a folder for
+the finished files.
+
+6
+00:00:17,700 --> 00:00:21,090
+Back on the main screen, you can search
+for a car here.
+
+7
+00:00:21,150 --> 00:00:24,640
+Pick an add-on, click Download, and save it.
+
+8
+00:00:24,700 --> 00:00:27,240
+Forge adds the file to your queue.
+
+9
+00:00:27,300 --> 00:00:30,590
+I've already got the zip, so I'll drag
+it straight in.
+
+10
+00:00:30,650 --> 00:00:33,040
+You can also click here to browse.
+
+11
+00:00:33,100 --> 00:00:37,589
+Make sure your pack includes a
+dlc.rpf file.
+
+12
+00:00:37,650 --> 00:00:40,640
+Once you see Ready, give the
+resource a name.
+
+13
+00:00:40,700 --> 00:00:43,940
+I'll type city_cars.
+
+14
+00:00:44,000 --> 00:00:47,790
+Leave this field blank if you want Forge
+to pick a name for you.
+
+15
+00:00:47,850 --> 00:00:51,690
+I'll leave the mod kit off and keep the
+extra zip copy.
+
+16
+00:00:51,750 --> 00:00:53,690
+Now click Convert.
+
+17
+00:00:53,750 --> 00:00:54,739
+Here we go.
+
+18
+00:00:54,800 --> 00:00:58,739
+Two model files, one meta file,
+and one vehicle.
+
+19
+00:00:58,800 --> 00:01:04,039
+If your vehicle list is empty, check the
+pack for a vehicles.meta file.
+
+20
+00:01:04,099 --> 00:01:06,039
+There are two names to remember.
+
+21
+00:01:06,100 --> 00:01:09,240
+cometx is what I'll use to
+spawn the car.
+
+22
+00:01:09,300 --> 00:01:12,940
+city_cars is the folder my server
+needs to load.
+
+23
+00:01:13,000 --> 00:01:16,140
+Click Copy next to the ensure line.
+
+24
+00:01:16,200 --> 00:01:19,640
+Then click Open folder and go
+up one level.
+
+25
+00:01:19,700 --> 00:01:24,539
+Copy the entire city_cars folder into
+your server's resources directory.
+
+26
+00:01:24,600 --> 00:01:28,789
+Open it and check that you can see the
+manifest right inside.
+
+27
+00:01:28,850 --> 00:01:31,789
+Now open server.cfg.
+
+28
+00:01:31,850 --> 00:01:36,140
+Paste the ensure line on its own line,
+and save the file.
+
+29
+00:01:36,200 --> 00:01:40,340
+The name after ensure has to match the
+folder exactly.
+
+30
+00:01:40,400 --> 00:01:45,490
+After your next server restart, join the
+server and open your vehicle menu.
+
+31
+00:01:45,550 --> 00:01:48,660
+Use the model name from Forge to
+spawn your car.
