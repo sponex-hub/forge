@@ -17,7 +17,11 @@
 
 </div>
 
-![Forge 主界面](docs/screenshot-home-zh.png)
+![Forge 1.1.1 在 GTA5-Mods 中搜索 BMW · BMW search results in Forge with vehicle previews and Download buttons](docs/screenshot-search-1.1.1-en.png)
+
+| 旧版 · Forge 1.1.0 | 新版 · Forge 1.1.1 |
+| :---: | :---: |
+| ![本地车包队列 · Local vehicle pack queue](docs/screenshot-home-en.png) | ![新增车型搜索框 · Home screen with GTA5-Mods search](docs/screenshot-home-1.1.1-en.png) |
 
 ## 为什么写这个
 
